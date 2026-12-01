@@ -17,11 +17,16 @@ runs). I don't want to lose anything in case my system crashes." Applies to this
    Never commit secrets, API keys, restricted data (NADARA, company data) or anything the repo's release policy forbids.
 4. **Plans before runs.** The experiment record entry and any pre-registration are committed and pushed before the run starts,
    so the remote shows what was decided before the results (`experiment-record.md`).
-5. **Use the working branch** (`dev` or the feature branch). Where `gitops.md` forbids direct commits to `main`, do not push there;
-   push the feature branch and tell Dan. Never force-push, rebase over others' commits or reset. Pull first, as in "Sync every
-   repo first". If the pull does not fast-forward, stop and tell Dan.
-6. **Dirty trees with other people's or older work:** commit only the files I changed (`git add <paths>`, never `git add -A`),
-   and leave the rest alone.
+5. **Push to `main`** (Dan, 2026-12-01: no dev branches for small experiment and other non-software work). Dan works on `main`
+   and pushes to `main` from here, so `main` is always the current state. Co-authors, and software-type projects with a real
+   release flow, may use feature branches; their own gitops note wins for them. Never force-push, rebase over others' commits or
+   reset. Pull first, as in "Sync every repo first". If the pull does not fast-forward, stop and tell Dan.
+6. **When Dan says "push to remote"**, do exactly this: `git add .`, commit all the files, `git push origin main`, so that
+   everything is on GitHub if his system fails (Dan, 2026-12-01). Check what goes out first and hold back, then report, any of
+   these: secret-like files (keys, tokens, `.env` with values), files over 50 MB, personal data of other people (CVs,
+   career plans, names with IDs, private emails), and anything in a repo that is PUBLIC (`gh repo view --json visibility`), unless
+   Dan makes the repo private or says to publish it. Without that phrase, in a dirty tree commit only the files I changed
+   (`git add <paths>`).
 7. **If a push is denied or fails** (permissions, no remote, network), say so in chat at once with the exact message. Do not retry
    by another route to get around it, and do not leave it unmentioned.
 8. **No AI attribution** in commit messages (`writing-style.md`).
